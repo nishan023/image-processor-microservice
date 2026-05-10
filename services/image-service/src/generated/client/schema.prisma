@@ -1,0 +1,26 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters", "multiSchema"]
+  output          = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["image"]
+}
+
+model Image {
+  id              String   @id @default(uuid())
+  userId          String
+  originalName    String
+  fileName        String
+  path            String
+  processedPath   String?
+  status          String   @default("pending")
+  transformations String[] @default([])
+  retryCount      Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  @@map("images")
+  @@schema("image")
+}

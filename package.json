@@ -1,0 +1,14 @@
+{
+  "name": "image-processor-microservices-root",
+  "version": "1.0.0",
+  "description": "Root workspace for image-processor microservices",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd shared && npm install && cd ../services/auth-service && npm install && cd ../image-service && npm install && cd ../mail-service && npm install && cd ../notification-service && npm install && cd ../../client && npm install",
+    "dev:auth": "cd services/auth-service && npm run dev",
+    "dev:image": "cd services/image-service && npm run dev",
+    "dev:mail": "cd services/mail-service && npm run dev",
+    "dev:notification": "cd services/notification-service && npm run dev",
+    "dev:client": "cd client && npm run dev"
+  }
+}
